@@ -1,3 +1,12 @@
+#Cloudflare 代理（橙色云朵）默认就能处理以下 HTTP/HTTPS 端口，回源时也会自动连接这些端口，不需要在 CF 上做专门的“打通”操作：
+
+HTTP：80, 8080, 8880, 2052, 2082, 2086, 2095
+
+HTTPS：443, 2053, 2083, 2087, 2096, 8443
+
+不过要留意，部分非标准端口（如 8080、8443 等）虽然能回源，但 CDN 缓存可能会被禁用，流量会直接透传。
+
+
 # vps_optimize
 
 一款兼容主流 Linux 发行版（Debian / Ubuntu / CentOS / RHEL / Rocky / AlmaLinux / Fedora / Alpine / Arch / openSUSE）的 **VPS 一键初始化与网络性能优化脚本**，基于 POSIX `sh` 编写，无需预装 `bash`。
